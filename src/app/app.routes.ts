@@ -5,7 +5,7 @@ import { Settings } from './settings/settings';
 
 export const routes: Routes = [
   {
-    path: 'dashboard',
+    path: '',
     component: Dashboard,
   },
   {
