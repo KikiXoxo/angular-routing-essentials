@@ -4,6 +4,7 @@ import { Products } from './products/products';
 import { Settings } from './settings/settings';
 import { Page } from './page/page';
 import { NotFound } from './not-found/not-found';
+import { Profile } from './settings/profile/profile';
 
 export const routes: Routes = [
   {
@@ -22,6 +23,12 @@ export const routes: Routes = [
   {
     path: 'settings',
     component: Settings,
+    children: [
+      {
+        path: 'profile',
+        component: Profile,
+      },
+    ],
   },
   {
     path: 'pages/:pageId', // This route param must match the input name in the Page component ie pageId
