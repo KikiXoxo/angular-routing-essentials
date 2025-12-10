@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { CurrentUser, type User } from './current-user';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,27 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('routing-essentials');
+
+  private router = inject(Router);
+  private currentUserService = inject(CurrentUser);
+
+  isLoggedIn = signal(false);
+
+  constructor() {
+    // Update the signal whenever currentUser$ emits
+    this.currentUserService.currentUser$.subscribe((user) => {
+      this.isLoggedIn.set(!!user);
+    });
+  }
+
+  // Simulate login and logout
+  login() {
+    const user: User = { id: 1, name: 'User' };
+    this.currentUserService.login(user);
+  }
+
+  logout() {
+    this.currentUserService.logout();
+    this.router.navigateByUrl('/');
+  }
 }

@@ -1,5 +1,15 @@
 <div class="container">
-  <h1>Layout</h1>
+  <div class="header">
+    <h1>Layout</h1>
+
+    <div class="auth-buttons">
+      @if (!isLoggedIn()) {
+      <button (click)="login()">Login</button>
+      } @else {
+      <button (click)="logout()">Logout</button>
+      }
+    </div>
+  </div>
 
   <div class="links">
     <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>

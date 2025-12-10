@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Dashboard } from './dashboard/dashboard';
+import { authGuard } from './auth-guard';
 
 export const routes: Routes = [
   {
@@ -24,6 +25,7 @@ export const routes: Routes = [
         loadComponent: () => import('./settings/profile/profile').then((c) => c.Profile),
       },
     ],
+    canActivate: [authGuard],
   },
   {
     path: 'pages/:pageId', // This route param must match the input name in the Page component ie pageId
