@@ -3,10 +3,16 @@ import { Dashboard } from './dashboard/dashboard';
 import { Products } from './products/products';
 import { Settings } from './settings/settings';
 import { Page } from './page/page';
+import { NotFound } from './not-found/not-found';
 
 export const routes: Routes = [
   {
     path: '',
+    redirectTo: 'dashboard',
+    pathMatch: 'full',
+  },
+  {
+    path: 'dashboard',
     component: Dashboard,
   },
   {
@@ -20,5 +26,9 @@ export const routes: Routes = [
   {
     path: 'pages/:pageId', // This route param must match the input name in the Page component ie pageId
     component: Page,
+  },
+  {
+    path: '**',
+    component: NotFound,
   },
 ];
