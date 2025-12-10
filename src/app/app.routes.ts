@@ -1,10 +1,5 @@
 import { Routes } from '@angular/router';
 import { Dashboard } from './dashboard/dashboard';
-import { Products } from './products/products';
-import { Settings } from './settings/settings';
-import { Page } from './page/page';
-import { NotFound } from './not-found/not-found';
-import { Profile } from './settings/profile/profile';
 
 export const routes: Routes = [
   {
@@ -18,30 +13,28 @@ export const routes: Routes = [
   },
   {
     path: 'products',
-    component: Products,
+    loadComponent: () => import('./products/products').then((c) => c.Products),
   },
   {
     path: 'settings',
-    component: Settings,
+    loadComponent: () => import('./settings/settings').then((c) => c.Settings),
     children: [
       {
         path: 'profile',
-        component: Profile,
+        loadComponent: () => import('./settings/profile/profile').then((c) => c.Profile),
       },
     ],
   },
   {
     path: 'pages/:pageId', // This route param must match the input name in the Page component ie pageId
-    component: Page,
+    loadComponent: () => import('./page/page').then((c) => c.Page),
   },
   {
     path: 'old-pages/:pageId',
-    redirectTo: (route) => {
-      return `pages/${route.params['pageId']}`;
-    }, // 'route' is 'old-pages/:pageId'
+    redirectTo: (route) => `pages/${route.params['pageId']}`, // 'route' is 'old-pages/:pageId'
   },
   {
     path: '**',
-    component: NotFound,
+    loadComponent: () => import('./not-found/not-found').then((c) => c.NotFound),
   },
 ];
