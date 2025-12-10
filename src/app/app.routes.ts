@@ -28,6 +28,12 @@ export const routes: Routes = [
     component: Page,
   },
   {
+    path: 'old-pages/:pageId',
+    redirectTo: (route) => {
+      return `pages/${route.params['pageId']}`;
+    }, // 'route' is 'old-pages/:pageId'
+  },
+  {
     path: '**',
     component: NotFound,
   },
