@@ -2,10 +2,15 @@
   <h1>Layout</h1>
 
   <div class="links">
-    <a routerLink="/">Dashboard</a>
-    <a routerLink="/products">Products</a>
-    <a routerLink="/settings">Settings</a>
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/settings" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Settings</a
+    >
+    <a routerLink="/settings/profile" routerLinkActive="active">Profile</a>
+    <a routerLink="/pages/1" routerLinkActive="active">Pages/1</a>
   </div>
+  <!-- [routerLinkActiveOptions]="{ exact: true }" prevents parent routes from being highlighted when a child route is active. Without it, clicking Profile also highlights 'Settings', because the active URL '/settings/profile' begins with '/settings', causing a partial match. Using "{ exact: true }" ensures Settings is only highlighted when the URL matches '/settings' fully, not partly -->
 
   <div class="main">
     <router-outlet />

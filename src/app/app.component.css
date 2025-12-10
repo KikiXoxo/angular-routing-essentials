@@ -27,3 +27,7 @@
 .links a:hover {
   text-decoration: underline;
 }
+
+.links .active {
+  text-decoration: underline;
+}
