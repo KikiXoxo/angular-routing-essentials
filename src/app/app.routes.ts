@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Dashboard } from './dashboard/dashboard';
 import { Products } from './products/products';
 import { Settings } from './settings/settings';
+import { Page } from './page/page';
 
 export const routes: Routes = [
   {
@@ -15,5 +16,9 @@ export const routes: Routes = [
   {
     path: 'settings',
     component: Settings,
+  },
+  {
+    path: 'pages/:pageId', // This route param must match the input name in the Page component ie pageId
+    component: Page,
   },
 ];
