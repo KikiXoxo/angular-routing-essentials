@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Dashboard } from './dashboard/dashboard';
 import { authGuard } from './auth-guard';
+import { pageResolver } from './data.resolver';
 
 export const routes: Routes = [
   {
@@ -30,6 +31,9 @@ export const routes: Routes = [
   {
     path: 'pages/:pageId', // This route param must match the input name in the Page component ie pageId
     loadComponent: () => import('./page/page').then((c) => c.Page),
+    resolve: {
+      page: pageResolver,
+    },
   },
   {
     path: 'old-pages/:pageId',

@@ -13,4 +13,6 @@ export class Page {
 
   limit = input.required<string>();
   // Unlike route params, query params do not need to be defined inside the routes file. Angular always exposes them automatically using withComponentInputBinding, as long as the input name matches a query param name in the url.
+
+  page = input.required<{ pageId: string; name: string }>();
 }
